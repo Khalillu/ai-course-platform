@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data
+data/raw/
+data/processed/
+data/cache/
+*.db
+*.sqlite
+
+# Configs (local overrides)
+configs/local.*
+configs/secrets.*
+.env
+
+# Logs
+logs/
+*.log
+
+# Models
+models/pretrained/
+models/checkpoints/
+*.pt
+*.pth
+*.bin
+
+# Neo4j dump
+*.dump
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+docker-compose.override.yml
+
+# Documentation build
+docs/_build/
+
+# Test reports
+reports/
+coverage/
+htmlcov/
+.coverage

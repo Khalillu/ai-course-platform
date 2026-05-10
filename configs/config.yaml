@@ -1,0 +1,132 @@
+# =============================================================================
+# AI Course Platform — 全局配置文件
+# =============================================================================
+# 基于AWDP与多AI技术融合的高校课程差异化与个性化服务系统
+# =============================================================================
+
+project:
+  name: "AI Course Platform"
+  version: "0.1.0"
+  stage: "mid-term"          # 当前阶段：中期研发
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  api_prefix: "/api/v1"
+  debug: true
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5173"
+
+# ========================= 知识图谱 (Neo4j) =========================
+neo4j:
+  uri: "bolt://localhost:7687"
+  user: "neo4j"
+  password: "your_password_here"
+  database: "neo4j"
+  graph_name: "course_platform_kg"
+
+# ========================= 模型配置 =========================
+model:
+  # NER 模型
+  ner:
+    name: "bert-base-chinese"
+    path: "models/pretrained/bert-base-chinese"
+    device: "cuda"                  # cuda / cpu
+    max_length: 128
+    batch_size: 16
+    num_labels: 12                  # 实体类别数
+
+  # 关系抽取
+  relation_extraction:
+    name: "bert-base-chinese"
+    path: "models/pretrained/bert-base-chinese"
+
+  # TextCNN 文本分类
+  textcnn:
+    embedding_dim: 300
+    num_filters: 256
+    filter_sizes: [3, 4, 5]
+    dropout: 0.5
+    num_classes: 6                  # 课程类别数
+
+  # 大语言模型
+  llm:
+    name: "meta-llama/Llama-3-7B"
+    local_path: "models/pretrained/llama-3-7b"
+    max_tokens: 2048
+    temperature: 0.7
+    top_p: 0.9
+    load_in_8bit: true
+
+  # 图像生成
+  diffusion:
+    name: "stabilityai/stable-diffusion-xl-base-1.0"
+    device: "cuda"
+
+# ========================= 推荐系统 =========================
+recommendation:
+  algorithm: "hybrid"               # hybrid / collaborative / content-based / textcnn
+  collaborative:
+    n_factors: 100
+    lr: 0.01
+    reg: 0.02
+    epochs: 50
+  content_based:
+    sim_metric: "cosine"            # cosine / euclidean / pearson
+  top_k: 10
+  min_score: 0.0
+
+# ========================= 差分隐私 (AWDP) =========================
+privacy:
+  awdp:
+    enabled: true
+    epsilon: 8.0
+    delta: 1e-5
+    sensitivity: 1.0
+    adaptive: true
+    weight_update: "momentum"       # momentum / sgd / adam
+    clip_norm: 1.0
+    noise_mechanism: "gaussian"     # gaussian / laplace
+
+# ========================= 课程内容生成 =========================
+content_generation:
+  chapter_model: "llm"              # llm / template
+  image_generator: "sd"             # sd / none
+  max_chapter_length: 5000
+  supported_courses:
+    - "数据结构与算法"
+    - "人工智能导论"
+    - "机器学习"
+    - "深度学习"
+    - "自然语言处理"
+    - "计算机视觉"
+    - "操作系统"
+    - "计算机网络"
+
+# ========================= 虚拟助教 =========================
+virtual_assistant:
+  model: "gpt-4o-mini"              # 默认对话模型
+  rag:
+    enabled: true
+    chunk_size: 512
+    chunk_overlap: 64
+    top_k: 5
+  history_length: 10                # 保留的对话轮数
+  max_response_length: 1024
+
+# ========================= 日志 =========================
+logging:
+  level: "INFO"                    # DEBUG / INFO / WARNING / ERROR
+  format: "%(asctime)s | %(levelname)-7s | %(name)s | %(message)s"
+  file: "logs/ai-course-platform.log"
+  max_bytes: 10485760               # 10MB
+  backup_count: 5
+
+# ========================= 数据路径 =========================
+data:
+  raw: "data/raw/"
+  processed: "data/processed/"
+  sample: "data/sample/"
+  output: "data/output/"
+  cache: "data/cache/"
